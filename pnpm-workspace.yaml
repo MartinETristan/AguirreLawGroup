@@ -3,3 +3,13 @@ allowBuilds:
   lightningcss: true
   unrs-resolver: false
 minimumReleaseAge: 1440
+# Parches de seguridad para dependencias transitivas (alertas de Dependabot).
+overrides:
+  cross-spawn@7: ^7.1.2
+  ws@8: ^8.23.0
+  minimatch@>=7 <11.0.8: ^11.0.8
+  semver@6: ^6.3.2
+  semver@7: ^7.8.6
+  flatted@3: ^3.5.0
+  seroval@1: ^1.8.9
+  seroval-plugins@1: ^1.8.6
