@@ -26,7 +26,8 @@ const en: Translation = {
     login: 'Log in',
   },
   hero: {
-    heading: 'Personal injury and criminal defense attorneys in Brownsville, Texas',
+    heading:
+      'Personal injury and criminal defense attorneys in Brownsville, Texas',
     stats: {
       sinceLabel: 'Practicing in the Rio Grande Valley',
       cases: 'Hundreds',
@@ -124,7 +125,8 @@ const en: Translation = {
     ],
   },
   attorney: {
-    photoAlt: '{{name}}, personal injury and criminal defense attorney in Brownsville, Texas',
+    photoAlt:
+      '{{name}}, personal injury and criminal defense attorney in Brownsville, Texas',
     role: 'Personal injury and criminal defense attorney',
     bio: 'Practicing law in the Rio Grande Valley since {{year}}, {{years}} years ago, with a focus on personal injury and criminal cases.',
     bio2: 'He defends individuals charged with DWI, drug possession, tax evasion, theft, assault, extortion, and other misdemeanors or felonies in Brownsville, Texas.',
@@ -179,17 +181,45 @@ const en: Translation = {
       claimTitle: 'What you can claim.',
       claimSheet: 'Injury claim',
       claim: [
-        { label: 'Medical expenses', detail: 'Past and future, including rehabilitation.' },
-        { label: 'Lost wages', detail: 'And the earning capacity the injury took from you.' },
-        { label: 'Pain and suffering', detail: 'Physical and emotional, now and going forward.' },
-        { label: 'Impairment and disfigurement', detail: 'When the injury limits your daily life.' },
-        { label: 'Property damage', detail: 'Repair or replacement of your vehicle.' },
-        { label: 'Loss of consortium', detail: 'The harm to your relationship with your family.' },
+        {
+          label: 'Medical expenses',
+          detail: 'Past and future, including rehabilitation.',
+        },
+        {
+          label: 'Lost wages',
+          detail: 'And the earning capacity the injury took from you.',
+        },
+        {
+          label: 'Pain and suffering',
+          detail: 'Physical and emotional, now and going forward.',
+        },
+        {
+          label: 'Impairment and disfigurement',
+          detail: 'When the injury limits your daily life.',
+        },
+        {
+          label: 'Property damage',
+          detail: 'Repair or replacement of your vehicle.',
+        },
+        {
+          label: 'Loss of consortium',
+          detail: 'The harm to your relationship with your family.',
+        },
       ],
       facts: [
-        { value: '2 years', label: 'General deadline in Texas to file your lawsuit.' },
-        { value: '50%', label: 'If your share of fault doesn’t exceed it, you can still recover.' },
-        { value: 'Free', label: 'The initial consultation to evaluate your case.' },
+        {
+          value: '2 years',
+          label: 'General deadline in Texas to file your lawsuit.',
+        },
+        {
+          value: '50%',
+          label:
+            'If your share of fault doesn’t exceed it, you can still recover.',
+        },
+        {
+          value: 'Free',
+          label: 'The initial consultation to evaluate your case.',
+        },
       ],
       more: 'Full personal injury guide',
     },
@@ -244,7 +274,8 @@ const en: Translation = {
     title: 'Let’s talk about your case.',
     lead: 'When facing a life-changing situation, you need a legal team that will do everything to protect you. Call to speak directly with your attorney or fill out the form.',
     form: {
-      name: 'Full name',
+      firstName: 'First name',
+      lastName: 'Last name',
       phone: 'Phone',
       email: 'Email (optional)',
       caseType: 'Case type',
@@ -253,13 +284,15 @@ const en: Translation = {
       message: 'Tell us about your case (optional)',
       disclaimer:
         'Your information is confidential. Submitting this form does not create an attorney-client relationship.',
-      submit: 'Open email draft',
-      draftOpened:
-        'Your request hasn’t been sent yet: review the draft in your email and send it. If it didn’t open, call us or write to us at {{email}}.',
-      mailSubject: 'Consultation request — {{name}}',
+      submit: 'Send request',
+      sending: 'Sending…',
+      sent: 'We received your request. We’ll contact you soon; if it’s urgent, call us.',
+      failed:
+        'We couldn’t send your request. Call us or write to us at {{email}}.',
       errors: {
-        nameRequired: 'Enter your name.',
-        nameInvalid: 'Enter your name using letters only.',
+        firstNameRequired: 'Enter your first name.',
+        lastNameRequired: 'Enter your last name.',
+        nameInvalid: 'Use letters only.',
         phoneRequired: 'Enter your phone number.',
         phoneInvalid:
           'Enter a 10-digit phone number or, if international, include the country code (+52…).',
@@ -273,7 +306,8 @@ const en: Translation = {
       offices: 'Choose an office',
       directions: 'Get directions',
       loading: 'Loading map',
-      unavailable: 'The map could not be loaded. Use “Get directions” to see the route.',
+      unavailable:
+        'The map could not be loaded. Use “Get directions” to see the route.',
       zoom: 'Map zoom',
       zoomIn: 'Zoom in',
       zoomOut: 'Zoom out',

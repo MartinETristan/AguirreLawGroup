@@ -15,6 +15,8 @@ export const site = {
     alt: 'The Law Gun',
   },
   url: 'https://thelawgun.com',
+  /** Intake del formulario de contacto (`server/`, Web App aparte en Hostinger). En desarrollo, `/api/intake` vía el proxy de Vite. */
+  intakeUrl: 'https://api.thelawgun.com/intake',
 
   phone: {
     display: '(956) 477-7777',

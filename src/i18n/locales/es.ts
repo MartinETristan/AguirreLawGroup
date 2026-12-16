@@ -24,7 +24,8 @@ const es = {
     login: 'Iniciar sesión',
   },
   hero: {
-    heading: 'Abogados de lesiones personales y defensa criminal en Brownsville, Texas',
+    heading:
+      'Abogados de lesiones personales y defensa criminal en Brownsville, Texas',
     stats: {
       sinceLabel: 'Ejerciendo en el Valle del Río Grande',
       cases: 'Cientos',
@@ -122,7 +123,8 @@ const es = {
     ],
   },
   attorney: {
-    photoAlt: '{{name}}, abogado de lesiones personales y defensa criminal en Brownsville, Texas',
+    photoAlt:
+      '{{name}}, abogado de lesiones personales y defensa criminal en Brownsville, Texas',
     role: 'Abogado de lesiones personales y defensa criminal',
     bio: 'Ejerce en el Valle del Río Grande desde {{year}}, hace {{years}} años, con enfoque en casos de lesiones personales y penales.',
     bio2: 'Defiende a personas acusadas de DWI, posesión de drogas, evasión fiscal, robo, agresión, extorsión y otros delitos menores y graves en Brownsville, Texas.',
@@ -177,16 +179,41 @@ const es = {
       claimTitle: 'Lo que puedes reclamar.',
       claimSheet: 'Reclamo por lesiones',
       claim: [
-        { label: 'Gastos médicos', detail: 'Pasados y futuros, incluida la rehabilitación.' },
-        { label: 'Salarios perdidos', detail: 'Y la capacidad de ganar que la lesión te quitó.' },
-        { label: 'Dolor y sufrimiento', detail: 'Físico y emocional, hoy y en adelante.' },
-        { label: 'Discapacidad y desfiguración', detail: 'Cuando la lesión limita tu vida diaria.' },
-        { label: 'Daños a tu propiedad', detail: 'Reparación o reposición de tu vehículo.' },
-        { label: 'Pérdida de consorcio', detail: 'El daño a tu relación con tu familia.' },
+        {
+          label: 'Gastos médicos',
+          detail: 'Pasados y futuros, incluida la rehabilitación.',
+        },
+        {
+          label: 'Salarios perdidos',
+          detail: 'Y la capacidad de ganar que la lesión te quitó.',
+        },
+        {
+          label: 'Dolor y sufrimiento',
+          detail: 'Físico y emocional, hoy y en adelante.',
+        },
+        {
+          label: 'Discapacidad y desfiguración',
+          detail: 'Cuando la lesión limita tu vida diaria.',
+        },
+        {
+          label: 'Daños a tu propiedad',
+          detail: 'Reparación o reposición de tu vehículo.',
+        },
+        {
+          label: 'Pérdida de consorcio',
+          detail: 'El daño a tu relación con tu familia.',
+        },
       ],
       facts: [
-        { value: '2 años', label: 'Plazo general en Texas para presentar tu demanda.' },
-        { value: '50%', label: 'Si tu parte de culpa no lo supera, aún puedes recibir compensación.' },
+        {
+          value: '2 años',
+          label: 'Plazo general en Texas para presentar tu demanda.',
+        },
+        {
+          value: '50%',
+          label:
+            'Si tu parte de culpa no lo supera, aún puedes recibir compensación.',
+        },
         { value: 'Gratis', label: 'La consulta inicial para evaluar tu caso.' },
       ],
       more: 'Guía completa de lesiones personales',
@@ -199,7 +226,8 @@ const es = {
         dwi: 'Primera ofensa o reincidencia.',
         'drug-charges': 'Posesión, venta, tráfico. Estatales o federales.',
         'personal-injury': 'Accidentes de auto, laborales, caídas.',
-        'theft-property': 'Allanamiento, robo en tiendas, incendio, falsificación.',
+        'theft-property':
+          'Allanamiento, robo en tiendas, incendio, falsificación.',
         'violent-crimes': 'Agresión, violencia doméstica, secuestro.',
         'white-collar': 'Fraude, malversación, extorsión, lavado de dinero.',
       },
@@ -242,7 +270,8 @@ const es = {
     title: 'Hablemos de tu caso.',
     lead: 'Ante una situación que cambia tu vida, necesitas un equipo legal que haga todo por protegerte. Llámanos para hablar directamente con tu abogado o llena el formulario.',
     form: {
-      name: 'Nombre completo',
+      firstName: 'Nombre',
+      lastName: 'Apellido',
       phone: 'Teléfono',
       email: 'Correo electrónico (opcional)',
       caseType: 'Tipo de caso',
@@ -251,13 +280,15 @@ const es = {
       message: 'Cuéntanos tu caso (opcional)',
       disclaimer:
         'Tu información es confidencial. Enviar este formulario no crea una relación abogado-cliente.',
-      submit: 'Abrir borrador de correo',
-      draftOpened:
-        'Tu solicitud aún no se ha enviado: revisa el borrador en tu correo y envíalo. Si no se abrió, llámanos o escríbenos a {{email}}.',
-      mailSubject: 'Solicitud de consulta — {{name}}',
+      submit: 'Enviar solicitud',
+      sending: 'Enviando…',
+      sent: 'Recibimos tu solicitud. Te contactaremos pronto; si es urgente, llámanos.',
+      failed:
+        'No pudimos enviar tu solicitud. Llámanos o escríbenos a {{email}}.',
       errors: {
-        nameRequired: 'Escribe tu nombre.',
-        nameInvalid: 'Escribe tu nombre solo con letras.',
+        firstNameRequired: 'Escribe tu nombre.',
+        lastNameRequired: 'Escribe tu apellido.',
+        nameInvalid: 'Usa solo letras.',
         phoneRequired: 'Escribe tu teléfono.',
         phoneInvalid:
           'Escribe un teléfono de 10 dígitos o, si es internacional, con su código de país (+52…).',
@@ -271,7 +302,8 @@ const es = {
       offices: 'Elige una oficina',
       directions: 'Cómo llegar',
       loading: 'Cargando el mapa',
-      unavailable: 'No se pudo cargar el mapa. Usa “Cómo llegar” para ver la ruta.',
+      unavailable:
+        'No se pudo cargar el mapa. Usa “Cómo llegar” para ver la ruta.',
       zoom: 'Zoom del mapa',
       zoomIn: 'Acercar',
       zoomOut: 'Alejar',

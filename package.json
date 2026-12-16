@@ -10,6 +10,9 @@
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
+    "intake": "ALLOWED_ORIGINS=http://localhost:5173 bun --watch server/intake.ts",
+    "intake:dry": "CLIO_DRY_RUN=1 ALLOWED_ORIGINS=http://localhost:5173 bun --watch server/intake.ts",
+    "intake:check": "tsc --noEmit -p server",
     "lint": "eslint",
     "format": "prettier --write . && eslint --fix",
     "check": "prettier --check ."
@@ -39,6 +42,7 @@
     "@tanstack/eslint-config": "0.4.0",
     "@tanstack/router-cli": "^1.132.0",
     "@tanstack/router-plugin": "1.168.47",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

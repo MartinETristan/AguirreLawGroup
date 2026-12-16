@@ -1,14 +1,22 @@
-export const contactFields = ['name', 'phone', 'email', 'area'] as const
+export const contactFields = [
+  'firstName',
+  'lastName',
+  'phone',
+  'email',
+  'area',
+] as const
 export type ContactField = (typeof contactFields)[number]
 
 export type ContactError =
-  | 'nameRequired'
+  | 'firstNameRequired'
+  | 'lastNameRequired'
   | 'nameInvalid'
   | 'phoneRequired'
   | 'phoneInvalid'
   | 'emailInvalid'
   | 'areaRequired'
 
+// Lo usa también el servidor de intake (`server/intake.ts`): sin dependencias del navegador.
 const NAME = /^\p{L}[\p{L}\p{M} .'’-]*\p{L}\.?$/u
 const PHONE_CHARS = /^\+?[\d\s().-]+$/
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -18,7 +26,9 @@ function isPhone(value: string) {
   if (!PHONE_CHARS.test(value)) return false
   const digits = value.replace(/\D/g, '')
   if (value.startsWith('+')) return digits.length >= 8 && digits.length <= 15
-  return digits.length === 10 || (digits.length === 11 && digits.startsWith('1'))
+  return (
+    digits.length === 10 || (digits.length === 11 && digits.startsWith('1'))
+  )
 }
 
 export function validateEmail(rawValue: string) {
@@ -34,8 +44,9 @@ export function validateContactField(
   const value = rawValue.trim()
 
   switch (field) {
-    case 'name':
-      if (!value) return 'nameRequired'
+    case 'firstName':
+    case 'lastName':
+      if (!value) return `${field}Required`
       return NAME.test(value) ? undefined : 'nameInvalid'
     case 'phone':
       if (!value) return 'phoneRequired'
