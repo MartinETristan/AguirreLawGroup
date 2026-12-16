@@ -15,6 +15,8 @@ export const site = {
     alt: 'The Law Gun',
   },
   url: 'https://thelawgun.com',
+  /** Muestra el botón «Iniciar sesión» del header. Oculto por ahora; la ruta `/login` sigue existiendo (noindex). */
+  showLogin: false as boolean,
   /** Intake del formulario de contacto (`server/`, Web App aparte en Hostinger). En desarrollo, `/api/intake` vía el proxy de Vite. */
   intakeUrl: 'https://api.thelawgun.com/intake',
 

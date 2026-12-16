@@ -271,6 +271,7 @@ const es = {
     lead: 'Ante una situación que cambia tu vida, necesitas un equipo legal que haga todo por protegerte. Llámanos para hablar directamente con tu abogado o llena el formulario.',
     form: {
       firstName: 'Nombre',
+      middleName: 'Segundo nombre (opcional)',
       lastName: 'Apellido',
       phone: 'Teléfono',
       email: 'Correo electrónico (opcional)',
@@ -282,9 +283,6 @@ const es = {
         'Tu información es confidencial. Enviar este formulario no crea una relación abogado-cliente.',
       submit: 'Enviar solicitud',
       sending: 'Enviando…',
-      sent: 'Recibimos tu solicitud. Te contactaremos pronto; si es urgente, llámanos.',
-      failed:
-        'No pudimos enviar tu solicitud. Llámanos o escríbenos a {{email}}.',
       errors: {
         firstNameRequired: 'Escribe tu nombre.',
         lastNameRequired: 'Escribe tu apellido.',
@@ -295,6 +293,16 @@ const es = {
         emailInvalid: 'Escribe un correo válido, como nombre@ejemplo.com.',
         areaRequired: 'Selecciona el tipo de caso.',
       },
+    },
+    result: {
+      sentTitle: 'Mensaje enviado',
+      sentText:
+        'Recibimos tu solicitud. Un miembro de nuestro equipo te contactará pronto. Si tu caso es urgente, llámanos.',
+      errorTitle: 'No se pudo enviar',
+      errorText:
+        'Hubo un problema al enviar tu solicitud. Tus datos siguen en el formulario para que lo intentes de nuevo, o contáctanos directamente.',
+      close: 'Entendido',
+      retry: 'Volver al formulario',
     },
     map: {
       title: 'Nuestra oficina.',

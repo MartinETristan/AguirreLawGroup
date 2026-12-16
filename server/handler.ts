@@ -95,6 +95,7 @@ export async function handleRequest(
 
   const lead = {
     firstName: text(body.firstName, 80),
+    middleName: text(body.middleName, 80),
     lastName: text(body.lastName, 80),
     phone: text(body.phone, 30),
     email: text(body.email, 120),
@@ -112,20 +113,33 @@ export async function handleRequest(
   const message = text(body.message, 5000)
   const page = text(body.page, 300)
 
-  // Clio solo tiene un campo libre: el tipo de caso y el idioma van al inicio del mensaje.
+  // Clio guarda nombre, teléfono y correo en sus campos, pero solo tiene un campo libre: ahí van primero los
+  // detalles del caso y, tras una línea en blanco, el mensaje del cliente con su propio título.
+  const firstName = [lead.firstName, lead.middleName].filter(Boolean).join(' ')
+  const submitted = new Date().toLocaleString('en-US', {
+    timeZone: 'America/Chicago',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  })
+  const details = [
+    'CASE DETAILS',
+    `Case type: ${areaLabel}`,
+    `Preferred language: ${lang}`,
+    `Full name: ${firstName} ${lead.lastName}`,
+    `Phone: ${lead.phone}`,
+    `Email: ${lead.email || '(not provided)'}`,
+    `Submitted: ${submitted} (Central Time)`,
+  ]
   const payload = {
     inbox_lead_token: config.token,
     inbox_lead: {
-      from_first: lead.firstName,
+      from_first: firstName,
       from_last: lead.lastName,
       from_phone: lead.phone,
       from_email: lead.email || undefined,
-      from_message: [
-        `Case type: ${areaLabel}`,
-        `Preferred language: ${lang}`,
-        '',
-        message || '(No message)',
-      ].join('\n'),
+      from_message: [...details, '', 'MESSAGE', message || '(No message)'].join(
+        '\n',
+      ),
       referring_url: page.startsWith(site.url)
         ? page
         : `${site.url}/contact-us`,
@@ -134,7 +148,9 @@ export async function handleRequest(
   }
 
   if (config.dryRun) {
-    console.info('[dry-run] lead:', { ...payload, inbox_lead_token: '***' })
+    const { from_message, ...fields } = payload.inbox_lead
+    console.info('[dry-run] lead:', fields)
+    console.info(`[dry-run] from_message:\n${from_message}`)
     return json(201, { ok: true })
   }
 

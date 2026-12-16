@@ -275,6 +275,7 @@ const en: Translation = {
     lead: 'When facing a life-changing situation, you need a legal team that will do everything to protect you. Call to speak directly with your attorney or fill out the form.',
     form: {
       firstName: 'First name',
+      middleName: 'Middle name (optional)',
       lastName: 'Last name',
       phone: 'Phone',
       email: 'Email (optional)',
@@ -286,9 +287,6 @@ const en: Translation = {
         'Your information is confidential. Submitting this form does not create an attorney-client relationship.',
       submit: 'Send request',
       sending: 'Sending…',
-      sent: 'We received your request. We’ll contact you soon; if it’s urgent, call us.',
-      failed:
-        'We couldn’t send your request. Call us or write to us at {{email}}.',
       errors: {
         firstNameRequired: 'Enter your first name.',
         lastNameRequired: 'Enter your last name.',
@@ -299,6 +297,16 @@ const en: Translation = {
         emailInvalid: 'Enter a valid email, like name@example.com.',
         areaRequired: 'Select your case type.',
       },
+    },
+    result: {
+      sentTitle: 'Message sent',
+      sentText:
+        'We received your request. A member of our team will contact you soon. If your case is urgent, call us.',
+      errorTitle: 'We couldn’t send it',
+      errorText:
+        'There was a problem sending your request. Your information is still in the form so you can try again, or contact us directly.',
+      close: 'Got it',
+      retry: 'Back to the form',
     },
     map: {
       title: 'Our office.',
