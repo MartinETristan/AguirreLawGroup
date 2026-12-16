@@ -25,12 +25,16 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { areaGroups, practiceAreas } from '@/content/practice-areas'
+import { areaGroups } from '@/content/practice-areas'
 import { site } from '@/content/site'
 import { useHideCallBar } from '@/lib/call-bar'
 import { contactFields, validateContactField } from '@/lib/contact-validation'
 import type { PracticeArea } from '@/content/practice-areas'
 import type { ContactError, ContactField } from '@/lib/contact-validation'
+
+const intakeUrl = import.meta.env.DEV ? '/api/intake' : site.intakeUrl
+
+type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error'
 
 type ContactSectionProps = {
   defaultArea?: PracticeArea
@@ -44,10 +48,10 @@ export function ContactSection({
   headingAs = 'h2',
   condensed = false,
 }: ContactSectionProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const id = useId()
   const [area, setArea] = useState<string>(defaultArea ?? '')
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<SubmitStatus>('idle')
   const [errors, setErrors] = useState<
     Partial<Record<ContactField, ContactError>>
   >({})
@@ -133,12 +137,13 @@ export function ContactSection({
     }
   }
 
-  // Sin backend todavía: arma el correo para appointment@ con los datos del formulario.
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  // Envía la solicitud al intake (`server/intake.ts`), que la deja en la bandeja de leads de Clio Grow.
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const value = (field: 'name' | 'phone' | 'email') =>
-      String(data.get(field) ?? '').trim()
+    if (status === 'sending') return
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const value = (field: string) => String(data.get(field) ?? '').trim()
 
     const nextErrors: typeof errors = {}
     for (const field of contactFields) {
@@ -150,28 +155,35 @@ export function ContactSection({
     const firstInvalid = contactFields.find((field) => nextErrors[field])
     setErrors(nextErrors)
     if (firstInvalid) {
-      setSent(false)
+      setStatus('idle')
       document.getElementById(fieldId(firstInvalid))?.focus()
       return
     }
 
-    const name = value('name')
-    const areaLabel = practiceAreas.includes(area as PracticeArea)
-      ? t(`areas.items.${area as PracticeArea}.title`)
-      : t('contact.form.other')
-    const body = [
-      `${t('contact.form.name')}: ${name}`,
-      `${t('contact.form.phone')}: ${value('phone')}`,
-      ...(value('email')
-        ? [`${t('contact.form.email')}: ${value('email')}`]
-        : []),
-      `${t('contact.form.caseType')}: ${areaLabel}`,
-      '',
-      String(data.get('message') ?? ''),
-    ].join('\n')
-    const subject = t('contact.form.mailSubject', { name })
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    setStatus('sending')
+    try {
+      const response = await fetch(intakeUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: value('firstName'),
+          lastName: value('lastName'),
+          phone: value('phone'),
+          email: value('email'),
+          area,
+          message: value('message'),
+          website: value('website'),
+          lang: i18n.language,
+          page: window.location.href,
+        }),
+      })
+      if (!response.ok) throw new Error(String(response.status))
+      setStatus('sent')
+      form.reset()
+      setArea(defaultArea ?? '')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -220,8 +232,23 @@ export function ContactSection({
         >
           <Stagger className="grid items-start gap-4 sm:grid-cols-2">
             <StaggerItem>
-              <FormField {...fieldProps('name', t('contact.form.name'))}>
-                <Input autoComplete="name" {...textFieldProps('name')} />
+              <FormField
+                {...fieldProps('firstName', t('contact.form.firstName'))}
+              >
+                <Input
+                  autoComplete="given-name"
+                  {...textFieldProps('firstName')}
+                />
+              </FormField>
+            </StaggerItem>
+            <StaggerItem>
+              <FormField
+                {...fieldProps('lastName', t('contact.form.lastName'))}
+              >
+                <Input
+                  autoComplete="family-name"
+                  {...textFieldProps('lastName')}
+                />
               </FormField>
             </StaggerItem>
             <StaggerItem>
@@ -233,7 +260,7 @@ export function ContactSection({
                 />
               </FormField>
             </StaggerItem>
-            <StaggerItem>
+            <StaggerItem className="col-span-full">
               <FormField {...fieldProps('email', t('contact.form.email'))}>
                 <Input
                   type="email"
@@ -300,14 +327,39 @@ export function ContactSection({
               <p className="max-w-xs text-[13px] leading-snug text-muted-foreground">
                 {t('contact.form.disclaimer')}
               </p>
-              <Button type="submit" size="lg" className="h-11 px-6 text-[15px]">
-                {t('contact.form.submit')}
+              {/* Honeypot: invisible para personas; si llega lleno, el servidor lo descarta. */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden
+                className="sr-only"
+              />
+              <Button
+                type="submit"
+                size="lg"
+                disabled={status === 'sending'}
+                className="h-11 px-6 text-[15px]"
+              >
+                {t(
+                  status === 'sending'
+                    ? 'contact.form.sending'
+                    : 'contact.form.submit',
+                )}
               </Button>
             </StaggerItem>
           </Stagger>
         </form>
-        <FormStatus show={sent} className="flex flex-col items-start gap-3">
-          <p>{t('contact.form.draftOpened', { email: site.email })}</p>
+        <FormStatus
+          show={status === 'sent' || status === 'error'}
+          className="flex flex-col items-start gap-3"
+        >
+          <p>
+            {status === 'error'
+              ? t('contact.form.failed', { email: site.email })
+              : t('contact.form.sent')}
+          </p>
           <CallButton className="h-11 px-5 text-[15px]">
             {t('common.call', { phone: site.phone.display })}
           </CallButton>
