@@ -7,14 +7,16 @@ import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal'
 import { CallButton } from '@/components/shared/call-button'
 import {
   FormField,
-  FormStatus,
   fieldClass,
   fieldErrorId,
 } from '@/components/shared/form-field'
 import { Section } from '@/components/shared/section'
 import { SectionHeading } from '@/components/shared/section-heading'
+import { SubmitResultDialog } from '@/components/shared/submit-result-dialog'
+import type { SubmitResult } from '@/components/shared/submit-result-dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Spinner } from '@/components/ui/spinner'
 import {
   Select,
   SelectContent,
@@ -34,8 +36,6 @@ import type { ContactError, ContactField } from '@/lib/contact-validation'
 
 const intakeUrl = import.meta.env.DEV ? '/api/intake' : site.intakeUrl
 
-type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error'
-
 type ContactSectionProps = {
   defaultArea?: PracticeArea
   headingAs?: 'h1' | 'h2'
@@ -51,7 +51,9 @@ export function ContactSection({
   const { t, i18n } = useTranslation()
   const id = useId()
   const [area, setArea] = useState<string>(defaultArea ?? '')
-  const [status, setStatus] = useState<SubmitStatus>('idle')
+  const [sending, setSending] = useState(false)
+  const [result, setResult] = useState<SubmitResult>('sent')
+  const [resultOpen, setResultOpen] = useState(false)
   const [errors, setErrors] = useState<
     Partial<Record<ContactField, ContactError>>
   >({})
@@ -140,7 +142,7 @@ export function ContactSection({
   // Envía la solicitud al intake (`server/intake.ts`), que la deja en la bandeja de leads de Clio Grow.
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (status === 'sending') return
+    if (sending) return
     const form = event.currentTarget
     const data = new FormData(form)
     const value = (field: string) => String(data.get(field) ?? '').trim()
@@ -155,18 +157,18 @@ export function ContactSection({
     const firstInvalid = contactFields.find((field) => nextErrors[field])
     setErrors(nextErrors)
     if (firstInvalid) {
-      setStatus('idle')
       document.getElementById(fieldId(firstInvalid))?.focus()
       return
     }
 
-    setStatus('sending')
+    setSending(true)
     try {
       const response = await fetch(intakeUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           firstName: value('firstName'),
+          middleName: value('middleName'),
           lastName: value('lastName'),
           phone: value('phone'),
           email: value('email'),
@@ -178,11 +180,17 @@ export function ContactSection({
         }),
       })
       if (!response.ok) throw new Error(String(response.status))
-      setStatus('sent')
+      // Solo tras un envío correcto se limpia el formulario, sin marcar los campos vacíos como errores.
       form.reset()
       setArea(defaultArea ?? '')
+      setErrors({})
+      setResult('sent')
     } catch {
-      setStatus('error')
+      // En un error se conservan los datos para reintentar.
+      setResult('error')
+    } finally {
+      setSending(false)
+      setResultOpen(true)
     }
   }
 
@@ -243,6 +251,16 @@ export function ContactSection({
             </StaggerItem>
             <StaggerItem>
               <FormField
+                {...fieldProps('middleName', t('contact.form.middleName'))}
+              >
+                <Input
+                  autoComplete="additional-name"
+                  {...textFieldProps('middleName', false)}
+                />
+              </FormField>
+            </StaggerItem>
+            <StaggerItem>
+              <FormField
                 {...fieldProps('lastName', t('contact.form.lastName'))}
               >
                 <Input
@@ -260,7 +278,7 @@ export function ContactSection({
                 />
               </FormField>
             </StaggerItem>
-            <StaggerItem className="col-span-full">
+            <StaggerItem>
               <FormField {...fieldProps('email', t('contact.form.email'))}>
                 <Input
                   type="email"
@@ -339,31 +357,20 @@ export function ContactSection({
               <Button
                 type="submit"
                 size="lg"
-                disabled={status === 'sending'}
+                disabled={sending}
                 className="h-11 px-6 text-[15px]"
               >
-                {t(
-                  status === 'sending'
-                    ? 'contact.form.sending'
-                    : 'contact.form.submit',
-                )}
+                {sending && <Spinner aria-hidden />}
+                {t(sending ? 'contact.form.sending' : 'contact.form.submit')}
               </Button>
             </StaggerItem>
           </Stagger>
         </form>
-        <FormStatus
-          show={status === 'sent' || status === 'error'}
-          className="flex flex-col items-start gap-3"
-        >
-          <p>
-            {status === 'error'
-              ? t('contact.form.failed', { email: site.email })
-              : t('contact.form.sent')}
-          </p>
-          <CallButton className="h-11 px-5 text-[15px]">
-            {t('common.call', { phone: site.phone.display })}
-          </CallButton>
-        </FormStatus>
+        <SubmitResultDialog
+          open={resultOpen}
+          result={result}
+          onClose={() => setResultOpen(false)}
+        />
       </Reveal>
     </Section>
   )

@@ -253,14 +253,16 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-3">
           <LanguageSwitcher />
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="hidden h-10 px-4 text-sm lg:inline-flex"
-          >
-            <Link to="/login">{t('nav.login')}</Link>
-          </Button>
+          {site.showLogin && (
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="hidden h-10 px-4 text-sm lg:inline-flex"
+            >
+              <Link to="/login">{t('nav.login')}</Link>
+            </Button>
+          )}
           <Button
             asChild
             size="lg"
@@ -329,16 +331,18 @@ export function SiteHeader() {
                       {t('common.scheduleConsultation')}
                     </Link>
                   </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="h-12 text-[15px]"
-                  >
-                    <Link to="/login" onClick={() => handleMenu(false)}>
-                      {t('nav.login')}
-                    </Link>
-                  </Button>
+                  {site.showLogin && (
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="lg"
+                      className="h-12 text-[15px]"
+                    >
+                      <Link to="/login" onClick={() => handleMenu(false)}>
+                        {t('nav.login')}
+                      </Link>
+                    </Button>
+                  )}
                 </div>
               </div>
             </SheetContent>

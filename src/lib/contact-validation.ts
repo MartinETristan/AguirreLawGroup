@@ -1,5 +1,6 @@
 export const contactFields = [
   'firstName',
+  'middleName',
   'lastName',
   'phone',
   'email',
@@ -44,6 +45,9 @@ export function validateContactField(
   const value = rawValue.trim()
 
   switch (field) {
+    case 'middleName':
+      // Opcional: solo se valida si se escribió algo.
+      return !value || NAME.test(value) ? undefined : 'nameInvalid'
     case 'firstName':
     case 'lastName':
       if (!value) return `${field}Required`
